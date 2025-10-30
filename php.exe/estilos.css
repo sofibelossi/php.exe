@@ -1,0 +1,101 @@
+body {
+    background-color: #000;
+    color: #00ff80;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+header, footer {
+    text-align: center;
+    border-bottom: 2px solid #00ff80;
+    padding: 10px;
+    width: 90%;
+    max-width: 900px;
+}
+header h1 {
+    text-shadow: 0 0 10px #00ff80;
+}
+nav a {
+    color: #00ff80;
+    text-decoration: none;
+}
+nav a:hover{
+    text-decoration: underline;
+}
+main {
+    width: 90%;
+    max-width: 900px;
+    background-color: rgba(0, 20, 0, 0.6);
+    border: 1px solid #00ff80;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #00ff80;
+}
+#sidebar{
+    width: 90%;
+    max-width: 900px;
+    margin-top: 20px;
+    border: 1px dashed #00ff80;
+    padding:15px;
+    background-color: rgba(0, 20, 0, 0.3);
+}
+#sidebar a {
+    color:#00ff80;
+    text-decoration: none;
+}
+#sidebar a:hover{
+    text-decoration: underline;
+}
+.meta{
+    font-size: 0.9em;
+    color: #00ff80;
+}
+code, pre{
+    background-color: rgba(0, 30, 0, 0.8);
+    border: 1px solid #00ff80;
+    padding: 5px;
+    display: block;
+    color: #00ff80;
+    overflow-x: auto;
+}
+#comments{
+    margin-top: 30px;
+}
+.comment{
+    border-top: 1px dashed #00ff80 ;
+    padding: 10px 0;
+}
+.author{
+    color:#ffffff;
+    text-shadow: 0 0 5px #ff00ff;
+}
+footer{
+    margin-top: 30px;
+    border-top: 2px solid #00ff80;
+    padding-top: 10px;
+}
+@keyframes blink {
+    50% {opacity: 0 ;}
+}
+#counter, code:contains("Serving now"){
+    animation: blink 1s infinite;
+}
+body::after{
+    content:"";
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    pointer-events: none;
+    background:repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 128, 0.03),
+        rgba(0, 255, 128, 0.03) 2px,
+        transparent 2px,
+        transparent 4px
+    ) ;
+}

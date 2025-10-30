@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>php.exe - La maldición del intérprete</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <header>
+        <h1>php.exe - La maldición del intérprete</h1>
+        <p id="tagline">"No ejecutes esto a las 3 AM"</p>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#">Archivos</a>
+            <a href="#">Foro</a>
+            <a href="#">Sobre mí</a>
+        </nav>
+    </header>
+    <main>
+        <article id="post">
+            <h2>El intérprete maldito</h2>
+            <p class="meta">Publicado por <strong>sofi_dev el 29 de agosto 2025</strong></p>
+
+            <p>No sé si este es el lugar correcto para contar esto, pero necesito sacármelo de encima.
+Estuve intentando revivir un proyecto viejo que hice en Laravel, allá por 2021.
+No debería haberlo hecho.</p>
+
+            <p>El proyecto se llamaba Evaluación Sofi.
+Era simple: un CRUD de empleados, nada fuera de lo común.
+Pero el error empezó cuando quise correr <code>php artisan serve.</code>
+Decía que faltaba <code>vendor/autoload.php</code>, así que, obvio, hice  <code>composer install</code>.
+
+Solo que Composer... no respondió.</p>
+<p>
+    En lugar de descargar dependencias, la consola mostró algo como:
+            <pre><code>C:\xampp\php8.3&gt;php.exe -v  
+PHP 8.3.6 (cli) (built: May 13 2025 03:33:33)  
+Copyright (c) The PHP Group  
+Powered by something else...</code></pre>
+No le di importancia.
+Pensé que era algún easter egg o plugin raro.
+Hasta que noté que mi carpeta /vendor pesaba 666 MB exactos.</p>
+
+            <p>Entré por curiosidad.
+Entre los paquetes normales (<code>laravel/framework</code>, <code>symfony/http</code>, etc.), había uno nuevo:
+<code>📁 php/soul.</code>
+
+Adentro, solo un archivo: execute.php.
+Y en su interior, una línea:
+<pre><code><?php system('php.exe'); ?></code></pre>
+</p>
+<p> Pensé que era una broma de mi compañero, así que lo borré. <br>
+Pero a los pocos segundos, reapareció. <br>
+Y esta vez tenia algo mas:
+<pre><code>echo "It’s serving now...";</code></pre><br>
+Después de eso, el servidor se levantó solo. <br>
+Sin que yo escribiera nada.
+</p>
+<p>
+    Entré al navegador: <code>localhost:</code> <br>
+    No era mi proyecto. <br>
+    Era una pantalla negra, con un texto blanco que decía: <br>
+    <em>
+        "Bienvenida de nuevo, Sofia. <br>
+        ¿Querés continuar con la instalación?" <br>
+    </em> <br>
+    Dos botones: <strong>Sí y Sí.</strong>
+</p>
+<p>
+    Apreté el primero. <br>
+    El ventilador de mi notebook se aceleró. <br>
+    La consola mostró algo que no entendí <br>
+    <pre><code>
+        Generating optimized <span style="color:yellow">autoload</span> files... <br>
+        Writing lock file... <br>
+        Binding souls... <br>
+    </code></pre>
+    Y el cursor quedó parpadeando, como esperando mi respuesta. <br>
+</p>
+<p>
+    Cerré la terminal de golpe. <br>
+    Intenté borrar la carpeta del proyecto. <br>
+    Pero Windows me devolvió esto: <br>
+    <em>
+        "No se puede eliminar EvaluacionSofi
+        El archivo está en uso por php.exe." <br>
+    </em>
+    Ni siquiera tenía Apache abierto.
+</p>
+<p>Pasaron tres días <br>
+    Cada vez que abro VS Code, aparece una notificación: <br>
+    <em>
+        "Extensión recomendada por: php/soul-support" <br>
+    </em>
+    Y cuando cierro la sesión, la consola se abre sola. <br>
+    Solo para mostrar una última linea: <br>
+    <pre><code>
+        <span style="color:yellow">Server</span>
+        running on http: <span style="color:gray">127.0.0.1:666</span>
+    </code></pre>
+</p>
+<p>
+    No sé si alguien más tuvo este problema, pero por las dudas, no descarguen PHP 8.3.6 (build 03:33:33). <br>
+    Y si composer los saluda por su nombre... <br>
+    desconecten el Wi-Fi. <br>
+    Ya no están compilando solo código. <br>
+</p>
+        </article>
+        <section id="comments">
+            <h3>Comentarios</h3>
+            <div class="comment">
+                <p><strong>u/NullPointerNico</strong>: bro, esto es bait, no?
+                o sea, todos sabemos que php <em>ya</em> es una maldicion sin necesidad de invocar nada 😭</p>
+            </div>
+            <div class="comment author">
+                <p><strong>u/sofidev</strong>: No sé si fue u bug o algo mas, anoche mi notebook se encendió sola. <br>
+                El log del sistema dice : <br>
+                <code>Proceso iniciado por php.exe - origen desconocido</code><br>
+                No tengo php instalado desde que formateé
+                </p>
+            </div>
+            <div class="comment">
+                <p><strong>u/MarianoFullStack</strong>:  
+                JAJAJ me hiciste escupir el café con lo de <code>php/soul</code> 😂  
+                Igual me dio curiosidad y busqué eso en Packagist…  
+                no está publicado.  
+                Pero sí hay uno que se llama <strong>php-spirit</strong> subido hace 11 horas 👀  
+                y tiene tu mismo código.</p>
+            </div>
+            <div class="comment">
+                 <p><strong>u/NoSQLNoSoul</strong>:  
+                Lo descargué para probarlo en una VM y…  
+                no me dejó eliminarlo después.  
+                Dice que el archivo está “corriendo un proceso del sistema”.  
+                Cuando reinicié, me cambió el mensaje de bienvenida de Ubuntu:<br>
+                <code>Serving now...</code></p>
+            </div>
+            <div class="comment">
+                <p><strong>u/FrontEnzo</strong>:  
+                ok esto se está yendo de las manos.  
+                hice <code>composer create-project laravel/laravel test</code>  
+                y entre los paquetes figuraba <code>php/soul (1.0.0-dev)</code>.  
+                intenté eliminar el vendor y mi VS Code empezó a reproducir un sonido tipo modem.  
+                ¿Alguien más?</p>
+            </div>
+            <div class="comment">
+                <p><strong>u/BackendBeliever</strong>:  
+                ¿Esto no será un ARG de marketing o algo así?  
+                Porque si lo es, es brillante.  
+                Si no… bueno, ojalá el demonio me ayude con mis validaciones de Laravel :(</p>
+            </div>
+            <div class="comment">
+                <p><strong>u/SintaxisErrónea</strong>:  
+                Yo una vez tuve algo parecido.  
+                Un cliente me pidió migrar su sistema viejo en PHP 5.6, y al abrirlo encontré un archivo <code>php.exe</code> dentro de <code>/uploads</code>.  
+                Pensé que era un virus, pero cuando lo borré, la web dejó de funcionar.  
+                El sitio todavía responde con “It’s serving now…”  
+                Y eso fue en <strong>2017</strong>.</p>
+            </div>
+            <div class="comment author">
+                <p><strong>u/sofidev</strong>:  
+                Lo peor es que revisé mis commits antiguos.  
+                Nunca subí nada con ese nombre.  
+                Pero el repo muestra actividad <em>hace 13 años</em>,  
+                desde una IP que empieza con <code>127.0.0.1</code>.</p>
+            </div>
+            <div class="comment">
+                <p><strong>u/KernelPanicked</strong>:  
+                Último comentario antes de dormir:  
+                Fui a <code>http://127.0.0.1:666</code> por curiosidad.  
+                No tengo ningún servidor corriendo.  
+                Pero me devolvió un JSON:<br><br>
+
+                <pre><code>{
+    "message": "Serving now.",
+    "user": "kernelpanicked"
+}</code></pre>
+
+                <em>(Comentario editado hace 3 minutos)</em></p>
+            </div>
+            <div class="comment">
+                <p><strong>u/mantecadasboriri</strong>: SILKSONG SALE MAÑANA</p>
+            </div>
+        </section>
+    </main>
+    <aside id="sidebar">
+        <h3>Enlaces</h3>
+        <ul>
+            <li><a href="#">Descargar php.exe</a></li>
+            <li><a href="#">Foro de desarrolladores</a></li>
+            <li><a href="#">Historias relacionadas</a></li>
+        </ul>
+        <h3>Contador de visitas</h3>
+        <p id="counter">Visitas: 13.666</p>
+    </aside>
+    <footer>
+        <p>© 2011–2025 — Blog de sofidev</p>
+        <p><em>Powered by php.exe</em></p>
+    </footer>
+</body>
+
+</html>
+<!-- ultio coment que sea de gen silksong salem mañana antes del 4/9
+ despues del  -->
